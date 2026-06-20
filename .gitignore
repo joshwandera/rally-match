@@ -1,0 +1,21 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies (not used by this project, but ignored just in case)
+node_modules/
+
+# Local build / serve output
+dist/
+.cache/
+
+# Working screenshots (preview captures — not part of the app)
+screenshots/
