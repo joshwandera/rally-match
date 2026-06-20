@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rally — Table Tennis Booking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #F5F6F9; }
+  body {
+    font-family: -apple-system, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
+    color: #10141F; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  button { font-family: inherit; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #D2D7E0; border-radius: 8px; border: 2px solid #F5F6F9; }
+  ::-webkit-scrollbar-thumb:hover { background: #BCC2CE; }
+
+  .tap { transition: transform .12s ease, opacity .12s ease, background .15s ease; -webkit-tap-highlight-color: transparent; }
+  .tap:active { transform: scale(0.97); }
+  @keyframes ddIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+  /* layout */
+  .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  .grid-partners { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .two-col { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
+  .book-two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; align-items: start; }
+  .summary-sticky { position: sticky; top: 88px; }
+  .onb-split { display: grid; grid-template-columns: 1.05fr 1fr; }
+
+  /* nav */
+  .topnav-links { display: flex; }
+  .tabbar { display: none; }
+  .onb-logo-sm { display: none; }
+
+  @media (max-width: 980px) {
+    .two-col, .book-two { grid-template-columns: 1fr; gap: 28px; }
+    .summary-sticky { position: static; }
+    .summary-rail { display: none; }
+  }
+  @media (min-width: 981px) { .confirm-bar { display: none !important; } }
+
+  @media (max-width: 860px) {
+    .onb-split { grid-template-columns: 1fr; }
+    .onb-brand { display: none; }
+    .onb-logo-sm { display: block; }
+  }
+
+  @media (max-width: 720px) {
+    .container { padding: 0 18px; }
+    .topnav-links { display: none; }
+    .loc-pill { display: none !important; }
+    .tabbar {
+      display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border-top: 1px solid #E7EAF1; padding-bottom: env(safe-area-inset-bottom);
+    }
+    main { padding-bottom: 70px; }
+  }
+
+  /* mobile sticky confirm bar */
+  .confirm-bar { display: none; }
+  @media (max-width: 980px) {
+    .confirm-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border-top: 1px solid #E7EAF1; padding: 12px 18px;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    }
+  }
+  @media (max-width: 720px) { .confirm-bar { bottom: 62px; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100" height="100" fill="#10141F"/>
+  <circle cx="50" cy="42" r="20" fill="#FF6A1A"/>
+  <circle cx="50" cy="42" r="11" fill="none" stroke="#fff" stroke-width="2.4"/>
+  <text x="50" y="80" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">Rally</text>
+</svg>
+</template>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="web-ui.jsx"></script>
+<script type="text/babel" src="web-onboarding.jsx"></script>
+<script type="text/babel" src="web-screens.jsx"></script>
+<script type="text/babel" src="web-app.jsx"></script>
+
+<script type="text/babel">
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
